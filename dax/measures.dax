@@ -1,0 +1,29 @@
+// DAX used in the Databel churn model (Power BI).
+// Churned (column) and the churn measures follow the approach used in the report:
+// Yes/No in Churn Label is converted to 1/0, summed to count churned customers,
+// and retained customers are total customers minus churned customers.
+// Total Customers and Total Charge are written here as reference definitions;
+// replace them with the exact formulas from your .pbix if they differ.
+
+// ---------- Calculated column on 'Databel - Data' ----------
+Churned =
+IF ( 'Databel - Data'[Churn Label] = "Yes", 1, 0 )
+
+// ---------- Measures (_Measures table) ----------
+Total Customers =
+COUNTROWS ( 'Databel - Data' )
+
+Churned Customers =
+SUM ( 'Databel - Data'[Churned] )
+
+Retained Customers =
+[Total Customers] - [Churned Customers]
+
+Churn Rate =
+DIVIDE ( [Churned Customers], [Total Customers] )
+
+Average Monthly Charge =
+AVERAGE ( 'Databel - Data'[Monthly Charge] )
+
+Total Charge =
+SUM ( 'Databel - Data'[Total Charges] )
